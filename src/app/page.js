@@ -1,416 +1,391 @@
-"use client";
+'use client'
+import { useState } from 'react'
+import Image from 'next/image'
 
-import React, { useState } from 'react';
-import { 
-  BookOpen, 
-  MessageCircle, 
-  CheckCircle, 
-  Zap, 
-  Clock, 
-  Users, 
-  Atom, 
-  GraduationCap, 
-  MapPin, 
-  Mail,
-  ArrowRight,
-  Menu,
-  X,
-  Lightbulb,
-  FileText,
-  Calendar,
-  Youtube,
-  Search
-} from 'lucide-react';
-
-/* --- REUSABLE COMPONENTS --- */
-
-const SectionHeading = ({ title, subtitle }) => (
-  <div className="text-center mb-12">
-    <h2 className="text-3xl md:text-4xl font-bold text-indigo-900 mb-4">{title}</h2>
-    <div className="h-1.5 w-20 bg-indigo-500 mx-auto mb-4 rounded-full"></div>
-    {subtitle && <p className="text-slate-600 max-w-2xl mx-auto">{subtitle}</p>}
-  </div>
-);
-
-const ButtonPrimary = ({ children, className = "", ...props }) => (
-  <button 
-    className={`bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-8 rounded-lg transition-all transform hover:-translate-y-1 shadow-md ${className}`}
-    {...props}
-  >
-    {children}
-  </button>
-);
-
-const ButtonSecondary = ({ children, className = "", ...props }) => (
-  <button 
-    className={`bg-white hover:bg-indigo-50 text-indigo-600 border-2 border-indigo-600 font-semibold py-3 px-8 rounded-lg transition-all ${className}`}
-    {...props}
-  >
-    {children}
-  </button>
-);
-
-/* --- MAIN SECTIONS --- */
-
-const Navbar = () => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  const scrollToSection = (id) => {
-    setIsOpen(false);
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
+export default function Home() {
+  const [menuOpen, setMenuOpen] = useState(false)
 
   return (
-    <nav className="bg-white shadow-md sticky top-0 z-50">
-      <div className="container mx-auto px-4 py-4 flex justify-between items-center">
-        <div 
-            className="flex items-center gap-2 cursor-pointer" 
-            onClick={() => scrollToSection('home')}
-        >
-            <div className="bg-indigo-600 p-2 rounded-lg">
-                <Atom className="text-white w-6 h-6" />
-            </div>
-            <div className="font-bold text-xl md:text-2xl text-slate-800 tracking-tight">
-                Prof <span className="text-indigo-600">SETU KUMAR THAKUR</span>
-            </div>
+    <>
+      {/* ── NAVBAR ── */}
+      <nav className="navbar">
+        <div className="navbar-logo">
+          <div>
+            <span>Twist on Pave</span>
+            <span className="sub">Top Caterers</span>
+          </div>
         </div>
-        
-        <div className="hidden md:flex gap-8 font-medium text-slate-700">
-          <button onClick={() => scrollToSection('home')} className="hover:text-indigo-600 transition-colors">Home</button>
-          <button onClick={() => scrollToSection('about')} className="hover:text-indigo-600 transition-colors">Faculty Profile</button>
-          <button onClick={() => scrollToSection('courses')} className="hover:text-indigo-600 transition-colors">Courses</button>
-          <button onClick={() => scrollToSection('contact')} className="hover:text-indigo-600 transition-colors">Contact</button>
-        </div>
-
-        <button 
-            onClick={() => scrollToSection('contact')}
-            className="hidden md:block bg-slate-800 text-white px-6 py-2 rounded-lg hover:bg-indigo-700 transition-colors"
-        >
-            Enroll Now
+        <ul className={`nav-links ${menuOpen ? 'open' : ''}`}>
+          <li><a href="#about" onClick={() => setMenuOpen(false)}>About</a></li>
+          <li><a href="#services" onClick={() => setMenuOpen(false)}>Services</a></li>
+          <li><a href="#specialties" onClick={() => setMenuOpen(false)}>Specialties</a></li>
+          <li><a href="#menu" onClick={() => setMenuOpen(false)}>Menu</a></li>
+          <li><a href="#gallery" onClick={() => setMenuOpen(false)}>Gallery</a></li>
+          <li><a href="#contact" onClick={() => setMenuOpen(false)} className="nav-cta">Book Tasting</a></li>
+        </ul>
+        <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
+          <span /><span /><span />
         </button>
+      </nav>
 
-        <button className="md:hidden text-slate-700" onClick={() => setIsOpen(!isOpen)}>
-            {isOpen ? <X /> : <Menu />}
-        </button>
-      </div>
-      
-      {isOpen && (
-        <div className="md:hidden bg-white border-t p-4 flex flex-col gap-4 shadow-xl animate-in fade-in slide-in-from-top-4">
-           <button onClick={() => scrollToSection('home')} className="text-left text-slate-700 py-2 border-b">Home</button>
-           <button onClick={() => scrollToSection('about')} className="text-left text-slate-700 py-2 border-b">About</button>
-           <button onClick={() => scrollToSection('courses')} className="text-left text-slate-700 py-2 border-b">Courses</button>
-           <button onClick={() => scrollToSection('contact')} className="bg-indigo-600 text-white w-full py-2 rounded-md mt-2 text-center">Get Started</button>
-        </div>
-      )}
-    </nav>
-  );
-};
-
-const Hero = () => {
-  const scrollToContact = () => {
-    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-  };
-
-  return (
-    <div id="home" className="relative bg-gradient-to-br from-slate-50 to-indigo-50 min-h-[600px] flex items-center py-16">
-      <div className="container mx-auto px-4 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        <div className="order-2 lg:order-1">
-          <span className="inline-block py-1 px-4 rounded-full bg-indigo-100 text-indigo-700 text-lg font-bold mb-6 tracking-wide uppercase">
-             Mastering Physics for JEE & NEET
-          </span>
-          <h1 className="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 leading-tight">
-            Crack Competitive <br/>
-            <span className="text-indigo-600 underline decoration-indigo-200">Physics Exams</span>
+      {/* ── HERO ── */}
+      <section className="hero" id="home">
+        <div className="hero-particles" />
+        <div className="hero-glow" />
+        <div className="hero-inner">
+          <div className="hero-badge">🙏 Welcomes You to a World of Flavours</div>
+          <p className="hero-welcome">✦ Premium Catering Since 15+ Years ✦</p>
+          <h1 className="hero-title">
+            <span className="twist">Twist</span> on{' '}
+            <span className="pave">Pave</span>
           </h1>
-          <p className="text-lg text-slate-600 mb-8 max-w-xl leading-relaxed">
-            Senior Physics Lecturer at ALLEN CARRER INSTITUTE <br />Join SETU KUMAR THAKUR's advanced physics coaching for JEE, NEET, and Academic Excellence with 16+ years of pedagogical experience.
+          <p className="hero-subtitle">Top Caterers</p>
+          <p className="hero-tagline">
+            We Deal With <strong>All Types of Catering Orders</strong><br />
+            Khandagiri, Bhubaneswar
           </p>
-          <div className="flex flex-col sm:row gap-4">
-            <ButtonPrimary onClick={scrollToContact} className="flex items-center justify-center gap-2">
-               <BookOpen className="w-5 h-5" /> Browse Courses
-            </ButtonPrimary>
-            <ButtonSecondary onClick={scrollToContact} className="flex items-center justify-center gap-2">
-               <Youtube className="w-5 h-5" /> Free Masterclass
-            </ButtonSecondary>
+          <div className="hero-actions">
+            <a href="#contact" className="btn-primary">🍽️ Book Your Tasting</a>
+            <a href="tel:8328808400" className="btn-outline">📞 8328808400</a>
           </div>
-          <div className="mt-8 flex items-center gap-6">
-             <div className="flex -space-x-3">
-                {[1,2,3,4].map(i => <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-slate-300 flex items-center justify-center text-[10px] font-bold">ST</div>)}
-             </div>
-             <p className="text-sm text-slate-500 font-medium italic">Join 500+ students already learning</p>
+          <div className="hero-stats">
+            <div className="hero-stat"><div className="num">15+</div><div className="label">Years Experience</div></div>
+            <div className="hero-stat"><div className="num">500+</div><div className="label">Events Managed</div></div>
+            <div className="hero-stat"><div className="num">4</div><div className="label">Cuisine Styles</div></div>
+            <div className="hero-stat"><div className="num">5★</div><div className="label">FSSAI Certified</div></div>
           </div>
         </div>
-        <div className="order-1 lg:order-2 relative">
-            <div className="absolute inset-0 bg-indigo-400 rounded-full filter blur-[100px] opacity-20 animate-pulse"></div>
-            <img 
-              src="/assets/PHOTO.jpeg" 
-              alt="Physics Lecture" 
-              className="relative z-10 w-full rounded-2xl shadow-2xl border-b-8 border-indigo-600"
-            />
+        <div className="hero-img-wrapper">
+          <Image src="/catering_hero.png" alt="Twist on Pave Top Caterers" width={420} height={500} style={{objectFit:'cover'}} />
         </div>
-      </div>
-    </div>
-  );
-};
+      </section>
 
-const KeyFeatures = () => {
-  const features = [
-    { icon: <Zap className="w-8 h-8 text-indigo-600" />, title: "Concept Clarity", desc: "First-principles approach" },
-    { icon: <GraduationCap className="w-8 h-8 text-indigo-600" />, title: "JEE/NEET Focus", desc: "Targeted problem solving" },
-    { icon: <FileText className="w-8 h-8 text-indigo-600" />, title: "Digital Notes", desc: "Complete study material" },
-    { icon: <Search className="w-8 h-8 text-indigo-600" />, title: "Doubt Clearing", desc: "1-on-1 personalized help" },
-  ];
-
-  return (
-    <div className="bg-white py-16 border-b">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
-          {features.map((feature, idx) => (
-            <div key={idx} className="group flex flex-col items-center text-center p-6 hover:bg-indigo-50 rounded-2xl transition-all">
-              <div className="mb-4 bg-white shadow-sm w-16 h-16 rounded-xl flex items-center justify-center group-hover:scale-110 transition-transform">
-                {feature.icon}
-              </div>
-              <h3 className="font-bold text-lg text-slate-800">{feature.title}</h3>
-              <p className="text-slate-500 text-sm">{feature.desc}</p>
+      {/* ── ABOUT ── */}
+      <section className="about" id="about">
+        <div className="about-grid">
+          <div className="about-img">
+            <Image src="/catering_hero.png" alt="Our catering service" width={600} height={420} style={{objectFit:'cover', width:'100%', height:'420px'}} />
+            <div className="about-img-badge">
+              <span className="big">15+</span>
+              <span className="small">Years of Excellence</span>
             </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-const Services = () => {
-  const courses = [
-    { title: "Class XI Foundations", icon: <Atom className="w-6 h-6"/>, desc: "Mechanics, Thermodynamics, and Waves. Building the core pillars for engineering and medical entrance." },
-    { title: "Class XII Boards + Entrance", icon: <CheckCircle className="w-6 h-6"/>, desc: "Electromagnetism, Optics, and Modern Physics. Comprehensive coverage for Board and National exams." },
-    { title: "JEE/NEET Crash Course", icon: <Zap className="w-6 h-6"/>, desc: "Intensive 3-month program focusing on high-yield topics, shortcuts, and time management." },
-    { title: "Numerical Masterclass", icon: <Lightbulb className="w-6 h-6"/>, desc: "Special sessions dedicated to solving complex calculations and application-based physics problems." },
-    { title: "Personal Tutoring", icon: <Users className="w-6 h-6"/>, desc: "Individualized attention for students needing specialized support or fast-paced advancement." },
-    { title: "Laboratory Mentorship", icon: <Search className="w-6 h-6"/>, desc: "Guidance for practical exams and scientific research projects for higher secondary students." },
-  ];
-
-  return (
-    <div id="courses" className="py-20 bg-slate-50">
-      <div className="container mx-auto px-4">
-        <SectionHeading title="Learning Modules" subtitle="Structured curriculum designed to transform abstract theories into intuitive understanding." />
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {courses.map((item, idx) => (
-            <div key={idx} className="bg-white rounded-2xl p-8 shadow-sm hover:shadow-xl transition-all border border-slate-100 group">
-              <div className="bg-indigo-50 text-indigo-600 w-14 h-14 rounded-xl flex items-center justify-center mb-6 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
-                {item.icon}
-              </div>
-              <h3 className="text-xl font-bold text-slate-800 mb-3">{item.title}</h3>
-              <p className="text-slate-600 text-sm leading-relaxed mb-4">{item.desc}</p>
-              <div className="text-indigo-600 font-semibold text-sm flex items-center gap-1 cursor-pointer">
-                View Syllabus <ArrowRight className="w-4 h-4" />
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
-
-const AboutDoctor = () => {
-  return (
-    <div id="about" className="py-20 bg-white overflow-hidden">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col lg:flex-row items-center gap-16">
-          <div className="lg:w-1/2 relative">
-            <div className="absolute -top-10 -left-10 w-40 h-40 bg-indigo-50 rounded-full -z-10 animate-pulse"></div>
-            <img 
-                src="assets/PHOTO.jpeg" 
-                alt="Prof. SETU KUMAR THAKUR" 
-                className="w-full rounded-2xl shadow-2xl relative z-10"
-            />
           </div>
-          <div className="lg:w-1/2">
-            <h2 className="text-4xl font-bold text-slate-900 mb-4">
-              Meet Your Instructor
-            </h2>
-            <h3 className="text-indigo-600 font-bold text-xl mb-6 flex items-center gap-2">
-                <GraduationCap /> PhD in Theoretical Physics | Assistant Professor
-            </h3>
-            
-            <p className="text-slate-600 mb-6 leading-relaxed text-lg">
-              Myself Prof. SETU KUMAR THAKUR an experienced Lecturer with 9+ years of teaching experience. Currently serving as a <strong>SENIOR LECTURER</strong> at <strong>ALLEN CARRER  INSTITUTE</strong>, specializing in <strong>NEET, JEE & OTHER COMPETITIVE EXAMINATIONS.</strong>
-            </p>
-            <p className="text-slate-600 mb-8 leading-relaxed">
-              His teaching philosophy centers on "Visualization before Mathematics." By helping students visualize physical phenomena, she makes complex equations intuitive. She has successfully mentored hundreds of students into top IITs and Medical Colleges across India.
-            </p>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                {[
-                    "9+ Years Academic Experience",
-                    "Author of Physics Prep Guides",
-                    "Ex-Senior Faculty (National Institute)",
-                    "Researcher in Astrophysics"
-                ].map((text, i) => (
-                    <div key={i} className="flex items-center p-3 bg-slate-50 rounded-lg">
-                        <CheckCircle className="text-indigo-500 mr-2 w-5 h-5" />
-                        <span className="text-slate-700 font-medium">{text}</span>
-                    </div>
-                ))}
+          <div className="about-content">
+            <span className="section-tag">🍴 Who We Are</span>
+            <h2 className="section-title">About Our <span>Catering Service</span></h2>
+            <div className="divider" />
+            <p>We are a <strong style={{color:'var(--gold-light)'}}>Bhubaneswar-based catering service</strong> specializing in high-quality and hygienic food for weddings, parties, and corporate events.</p>
+            <p>Located at Khandagiri, Bhubaneswar, we bring decades of culinary expertise to your celebration. Our team of experienced chefs and service professionals ensure every event is a memorable dining experience.</p>
+            <p>From traditional Odia feasts to elaborate multi-cuisine spreads, we customize every menu to match your taste, culture, and occasion.</p>
+            <div className="experience-grid">
+              <div className="exp-card"><div className="num">15+</div><div className="txt">Years Experience</div></div>
+              <div className="exp-card"><div className="num">500+</div><div className="txt">Events Managed</div></div>
+              <div className="exp-card"><div className="num">100%</div><div className="txt">Hygienic Food</div></div>
+              <div className="exp-card"><div className="num">4+</div><div className="txt">Cuisine Types</div></div>
             </div>
-
-            <ButtonPrimary onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })}>
-                Book a Free Demo Class
-            </ButtonPrimary>
+            <div className="fssai-badge">
+              🛡️ FSSAI Certified &nbsp;|&nbsp; <span>NO - 12017033000013</span>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
-  );
-};
+      </section>
 
-const ClinicInfo = () => {
-    return (
-      <div id="contact" className="py-20 bg-slate-900 text-white rounded-t-[3rem] md:rounded-t-[5rem]">
-        <div className="container mx-auto px-4">
-           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-               <div>
-                   <h2 className="text-4xl font-bold mb-6">Start Your Journey</h2>
-                   <p className="text-slate-400 mb-10 text-lg">
-                       Visit our learning center for offline classes or join our hybrid digital classroom from anywhere in the country.
-                   </p>
-                   
-                   <div className="space-y-8">
-                        <div className="flex items-start">
-                            <div className="bg-slate-800 p-3 rounded-lg mr-4">
-                                <MapPin className="w-6 h-6 text-indigo-400" />
-                            </div>
-                            <div>
-                                <h4 className="font-bold text-xl text-white">The Physics Lab</h4>
-                                <p className="text-slate-400">Prachi Enclave, Rail Vihar,<br/>Chandrasekharpur, Bhubaneswar, 751016</p>
-                            </div>
-                        </div>
-                        
-                        <div className="flex items-start">
-                            <div className="bg-slate-800 p-3 rounded-lg mr-4">
-                                <Clock className="w-6 h-6 text-indigo-400" />
-                            </div>
-                            <div>
-                                <h4 className="font-bold text-xl text-white">Batch Timings</h4>
-                                <p className="text-slate-400">Weekday Evenings: 5:00 PM - 8:30 PM</p>
-                                <p className="text-slate-400">Weekend Intensives: 10:00 AM - 4:00 PM</p>
-                            </div>
-                        </div>
-
-                        <div className="flex items-start">
-                            <div className="bg-slate-800 p-3 rounded-lg mr-4">
-                                <Mail className="w-6 h-6 text-indigo-400" />
-                            </div>
-                            <div>
-                                <h4 className="font-bold text-xl text-white">Admissions</h4>
-                                <p className="text-slate-400">+91 70082 88862</p>
-                                <p className="text-slate-400 font-mono">contact@physicswithdebashree.edu</p>
-                            </div>
-                        </div>
-                   </div>
-               </div>
-               
-               <div className="bg-slate-800 p-8 rounded-3xl border border-slate-700 shadow-2xl">
-                   <h3 className="text-2xl font-bold mb-6 text-center">Inquiry Form</h3>
-                   <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-                        <input type="text" placeholder="Student Name" className="w-full bg-slate-900 border border-slate-600 rounded-lg p-3 text-white focus:border-indigo-500 outline-none" />
-                        <input type="email" placeholder="Email Address" className="w-full bg-slate-900 border border-slate-600 rounded-lg p-3 text-white focus:border-indigo-500 outline-none" />
-                        <select className="w-full bg-slate-900 border border-slate-600 rounded-lg p-3 text-white focus:border-indigo-500 outline-none">
-                            <option>Select Grade</option>
-                            <option>Class XI</option>
-                            <option>Class XII</option>
-                            <option>JEE/NEET Aspirant</option>
-                        </select>
-                        <textarea placeholder="Any specific requirements?" rows="3" className="w-full bg-slate-900 border border-slate-600 rounded-lg p-3 text-white focus:border-indigo-500 outline-none"></textarea>
-                        <button className="w-full bg-indigo-600 py-3 rounded-lg font-bold hover:bg-indigo-500 transition-colors">Request Callback</button>
-                   </form>
-               </div>
-           </div>
+      {/* ── SERVICES ── */}
+      <section className="services" id="services">
+        <div className="text-center">
+          <span className="section-tag">⭐ What We Offer</span>
+          <h2 className="section-title">Our <span>Services</span></h2>
+          <div className="divider center" />
+          <p className="section-sub" style={{margin:'0 auto'}}>From intimate gatherings to grand celebrations, we bring passion and perfection to every plate we serve.</p>
         </div>
-      </div>
-    );
-};
-
-const Testimonials = () => {
-  return (
-    <div className="py-20 bg-indigo-50/50">
-      <div className="container mx-auto px-4">
-        <SectionHeading title="Success Stories" subtitle="Join the ranks of students who transformed their fear of physics into their highest-scoring subject." />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="services-grid">
           {[
-            { text: "Her method of explaining Gauss's Law was eye-opening. I never had to memorize another formula again.", author: "Aryan Sharma", role: "IIT Delhi '24" },
-            { text: "The crash course helped me jump from 40 to 95 percentile in JEE Mains Physics in just 2 months!", author: "Ipsita Patra", role: "NEET Rank 452" },
-            { text: "Best teacher in Bhubaneswar. The numerical problem-solving sessions are exceptionally well-structured.", author: "Siddharth B.", role: "CBSE XII (98/100)" },
-          ].map((t, idx) => (
-            <div key={idx} className="bg-white p-8 rounded-2xl shadow-sm hover:shadow-md transition-shadow relative border border-slate-100">
-              <p className="text-slate-700 italic mb-6">"{t.text}"</p>
-              <div className="flex items-center">
-                <div className="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center text-indigo-600 font-bold">
-                  {t.author[0]}
-                </div>
-                <div className="ml-4">
-                  <p className="font-bold text-slate-900">{t.author}</p>
-                  <p className="text-sm text-indigo-500 font-medium">{t.role}</p>
-                </div>
+            { icon: '💍', title: 'Wedding Catering', desc: 'Make your special day unforgettable with our lavish wedding menus. From traditional Odia thalis to multi-cuisine buffets, we handle everything.' },
+            { icon: '🎂', title: 'Birthday Parties', desc: 'Celebrate life\'s milestones with our vibrant birthday party catering. Fun, delicious, and perfectly presented for all age groups.' },
+            { icon: '🤝', title: 'Corporate Events', desc: 'Professional, timely, and impressive catering for conferences, seminars, product launches, and corporate gatherings.' },
+            { icon: '🌿', title: 'Outdoor Catering', desc: 'Our mobile catering team brings restaurant-quality food to any outdoor venue — from gardens to farmhouses.' },
+            { icon: '🍽️', title: 'Buffet Service', desc: 'Elegant buffet spreads or traditional plate service — we customize the format to suit your event and guest count.' },
+            { icon: '✅', title: 'Custom Menu Planning', desc: 'Veg & Non-Veg packages available. We tailor every menu to your preferences, dietary needs, and budget.' },
+          ].map((s, i) => (
+            <div className="service-card" key={i}>
+              <span className="service-icon">{s.icon}</span>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+              <div className="service-check">✓ Available for all occasions</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* ── SPECIALTIES ── */}
+      <section className="specialties" id="specialties">
+        <div className="text-center">
+          <span className="section-tag">👨‍🍳 Our Cuisines</span>
+          <h2 className="section-title">Our <span>Specialties</span></h2>
+          <div className="divider center" />
+          <p className="section-sub" style={{margin:'0 auto'}}>Authentic flavors crafted with love — from the heart of Odisha to the kitchens of India and beyond.</p>
+        </div>
+        <div className="spec-cards" style={{marginTop:'2.5rem'}}>
+          {[
+            { img: '/odia_thali.png', title: 'Odia Cuisine', desc: 'Authentic Pakhala, Dalma, Machha Jhola & traditional thalis' },
+            { img: '/north_indian_spread.png', title: 'North Indian', desc: 'Butter Chicken, Dal Makhani, Naan, Biryani & rich gravies' },
+            { img: '/birthday_catering.png', title: 'Chinese & Tandoor', desc: 'Indo-Chinese fusion, tandoori starters & party snacks' },
+            { img: '/wedding_catering.png', title: 'Veg & Non-Veg', desc: 'Separate Veg & Non-Veg packages with premium ingredients' },
+          ].map((c, i) => (
+            <div className="spec-card" key={i}>
+              <Image src={c.img} alt={c.title} width={400} height={220} style={{objectFit:'cover', width:'100%', height:'220px'}} />
+              <div className="spec-card-label">
+                <h4>{c.title}</h4>
+                <p>{c.desc}</p>
               </div>
             </div>
           ))}
         </div>
-      </div>
-    </div>
-  );
-};
 
-const Footer = () => {
-  return (
-    <footer className="bg-white border-t border-slate-200 pt-16 pb-8">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
-            <div className="text-center md:text-left">
-                <div className="font-bold text-2xl text-slate-800 mb-2">Prof. SETU KUMAR <span className="text-indigo-600">THAKUR</span></div>
-                <p className="text-sm text-slate-500 font-medium">Empowering students through the lens of Physics.</p>
-            </div>
-            
-            <div className="flex gap-4">
-                <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 hover:bg-indigo-600 hover:text-white cursor-pointer transition-all">
-                    <Youtube className="w-5 h-5"/>
-                </div>
-                <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 hover:bg-indigo-600 hover:text-white cursor-pointer transition-all">
-                    <MessageCircle className="w-5 h-5"/>
-                </div>
-                <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-600 hover:bg-indigo-600 hover:text-white cursor-pointer transition-all">
-                    <Mail className="w-5 h-5"/>
-                </div>
-            </div>
+        {/* Signature Dishes */}
+        <div style={{maxWidth:'1200px', margin:'4rem auto 0'}}>
+          <h3 className="section-title text-center" style={{fontSize:'1.8rem', marginBottom:'0.5rem'}}>Signature <span>Dishes</span></h3>
+          <div className="divider center" />
+          <div style={{display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(180px, 1fr))', gap:'1rem', marginTop:'2rem'}}>
+            {[
+              { name: 'Curated Thali Selection', tag: 'Chef\'s Special' },
+              { name: 'Chicken Curry', tag: 'Rich & Velvety' },
+              { name: 'Punjabi Malai Kofta', tag: 'Savory Kofta Pearls' },
+              { name: 'Bengali Fish Fry', tag: 'Over Basmati Rice' },
+              { name: 'Gourmet Feast Platter', tag: 'Keema & Kebabs' },
+              { name: 'Sambhar-Style Stew', tag: 'South Indian Style' },
+            ].map((d, i) => (
+              <div key={i} style={{background:'rgba(255,255,255,0.05)', border:'1px solid rgba(212,160,23,0.2)', borderRadius:'12px', padding:'1rem', textAlign:'center', transition:'all 0.3s'}}
+                onMouseEnter={e => { e.currentTarget.style.borderColor='rgba(212,160,23,0.5)'; e.currentTarget.style.transform='translateY(-4px)'; }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor='rgba(212,160,23,0.2)'; e.currentTarget.style.transform='translateY(0)'; }}>
+                <div style={{fontSize:'1.8rem', marginBottom:'0.5rem'}}>🍛</div>
+                <div style={{fontFamily:'var(--font-heading)', color:'var(--gold-light)', fontSize:'0.95rem', marginBottom:'0.2rem'}}>{d.name}</div>
+                <div style={{fontSize:'0.75rem', color:'var(--text-muted)'}}>{d.tag}</div>
+              </div>
+            ))}
+          </div>
         </div>
-        
-        <div className="border-t border-slate-100 pt-8 text-center">
-            <p className="text-slate-400 text-xs tracking-widest uppercase">
-                &copy; 2025 Education Portal | Physics with SETU KUMAR THAKUR. All rights reserved.
-            </p>
+      </section>
+
+      {/* ── MENU ── */}
+      <section className="menu" id="menu">
+        <div className="text-center">
+          <span className="section-tag">📋 Curated Menu</span>
+          <h2 className="section-title">Our <span>Menu</span></h2>
+          <div className="divider center" />
+          <p className="section-sub" style={{margin:'0 auto'}}>A thoughtfully curated menu for every course — from sizzling starters to sweet endings.</p>
         </div>
-      </div>
-    </footer>
-  );
-};
+        <div className="menu-sections">
+          <div className="menu-section">
+            <div className="menu-section-header"><h3>🥗 Starters & Chinese</h3></div>
+            <div className="menu-section-body">
+              {['Paneer Tikka', 'Chicken Seekh Kebab', 'Veg Spring Rolls', 'Chilli Chicken', 'Manchurian', 'Crispy Corn', 'Fish Fry', 'Samosa & Chaat'].map(item => (
+                <div className="menu-item" key={item}>{item}</div>
+              ))}
+            </div>
+          </div>
+          <div className="menu-section">
+            <div className="menu-section-header"><h3>🍛 Main Course</h3></div>
+            <div className="menu-section-body">
+              {['Chicken Butter Masala', 'Dal Makhani', 'Paneer Tikka Masala', 'Veg Biryani', 'Mutton Curry', 'Fish Curry', 'Jeera Rice', 'Garlic Naan'].map(item => (
+                <div className="menu-item" key={item}>{item}</div>
+              ))}
+            </div>
+          </div>
+          <div className="menu-section">
+            <div className="menu-section-header"><h3>🍮 Desserts</h3></div>
+            <div className="menu-section-body">
+              {['Gulab Jamun', 'Rasgulla', 'Halwa', 'Kheer', 'Ice Cream', 'Rasmalai', 'Gajar Halwa', 'Chocolate Lava Cake'].map(item => (
+                <div className="menu-item" key={item}>{item}</div>
+              ))}
+            </div>
+          </div>
+          <div className="menu-section">
+            <div className="menu-section-header"><h3>🥤 Beverages</h3></div>
+            <div className="menu-section-body">
+              {['Mango Lassi', 'Masala Chai', 'Fresh Lime Water', 'Watermelon Juice', 'Coconut Water', 'Cold Coffee', 'Buttermilk', 'Shikanji'].map(item => (
+                <div className="menu-item" key={item}>{item}</div>
+              ))}
+            </div>
+          </div>
+        </div>
+        <div className="menu-note">
+          <p>🌱 <strong>Veg & Non-Veg Packages Available</strong> &nbsp;|&nbsp; 🍽️ <strong>Custom Menu Options Available</strong><br />
+          <span style={{fontSize:'0.85rem', color:'var(--text-muted)'}}>Contact us to plan your perfect menu tailored to your event and budget.</span></p>
+        </div>
+      </section>
 
-const HomePage = () => {
-  return (
-    <div className="min-h-screen font-sans text-slate-800 bg-white">
-      <Navbar />
-      <Hero />
-      <KeyFeatures />
-      <AboutDoctor />
-      <Services />
-      <ClinicInfo />
-      <Testimonials />
-      <Footer />
-    </div>
-  );
-};
+      {/* ── GALLERY ── */}
+      <section className="gallery" id="gallery">
+        <div className="text-center">
+          <span className="section-tag">📸 Gallery</span>
+          <h2 className="section-title">Our <span>Events</span></h2>
+          <div className="divider center" />
+        </div>
+        <div className="gallery-grid">
+          <div className="gallery-item">
+            <Image src="/wedding_catering.png" alt="Wedding catering" width={800} height={320} style={{objectFit:'cover', width:'100%', height:'320px'}} />
+          </div>
+          <div className="gallery-item">
+            <Image src="/catering_hero.png" alt="Our setup" width={400} height={240} style={{objectFit:'cover', width:'100%', height:'240px'}} />
+          </div>
+          <div className="gallery-item">
+            <Image src="/birthday_catering.png" alt="Birthday catering" width={400} height={240} style={{objectFit:'cover', width:'100%', height:'240px'}} />
+          </div>
+          <div className="gallery-item">
+            <Image src="/corporate_event.png" alt="Corporate catering" width={400} height={240} style={{objectFit:'cover', width:'100%', height:'240px'}} />
+          </div>
+          <div className="gallery-item">
+            <Image src="/north_indian_spread.png" alt="North Indian cuisine" width={400} height={240} style={{objectFit:'cover', width:'100%', height:'240px'}} />
+          </div>
+          <div className="gallery-item">
+            <Image src="/odia_thali.png" alt="Odia thali" width={400} height={240} style={{objectFit:'cover', width:'100%', height:'240px'}} />
+          </div>
+        </div>
+      </section>
 
-export default HomePage;
+      {/* ── CONTACT ── */}
+      <section className="contact" id="contact">
+        <div className="text-center">
+          <span className="section-tag">📞 Get In Touch</span>
+          <h2 className="section-title">Book Your <span>Tasting</span></h2>
+          <div className="divider center" />
+          <p className="section-sub" style={{margin:'0 auto'}}>Ready to make your event unforgettable? Contact us today and let's plan your perfect menu together.</p>
+        </div>
+        <div className="contact-wrapper">
+          <div className="contact-info">
+            <div className="contact-item">
+              <div className="contact-icon">📍</div>
+              <div>
+                <h4>Location</h4>
+                <p>Khandagiri, Bhubaneswar</p>
+                <p style={{fontSize:'0.82rem', color:'var(--text-muted)'}}>Odisha, India</p>
+              </div>
+            </div>
+            <div className="contact-item">
+              <div className="contact-icon">📞</div>
+              <div>
+                <h4>Phone</h4>
+                <a href="tel:8328808400">8328808400</a>
+              </div>
+            </div>
+            <div className="contact-item">
+              <div className="contact-icon">✉️</div>
+              <div>
+                <h4>Email</h4>
+                <a href="mailto:krutisundarmohanty4@gmail.com">krutisundarmohanty4@gmail.com</a>
+              </div>
+            </div>
+            <div className="contact-item">
+              <div className="contact-icon">🛡️</div>
+              <div>
+                <h4>FSSAI License</h4>
+                <p>NO - 12017033000013</p>
+              </div>
+            </div>
+            <div style={{background:'rgba(255,255,255,0.04)', border:'1px solid rgba(212,160,23,0.2)', borderRadius:'16px', padding:'1.5rem', marginTop:'1rem'}}>
+              <p style={{color:'var(--gold-light)', fontFamily:'var(--font-heading)', fontSize:'1.1rem', marginBottom:'0.5rem'}}>Why Choose Us?</p>
+              <ul style={{listStyle:'none', paddingLeft:'0'}}>
+                {['15+ Years of Experience', '500+ Successful Events', 'Hygienic & FSSAI Certified', 'Odia, North Indian, Chinese Cuisines', 'Veg & Non-Veg Options', 'Custom Menu Planning'].map(item => (
+                  <li key={item} style={{color:'var(--text-light)', fontSize:'0.88rem', padding:'0.35rem 0', borderBottom:'1px solid rgba(255,255,255,0.05)', display:'flex', gap:'0.5rem', alignItems:'center'}}>
+                    <span style={{color:'var(--gold)'}}>✓</span> {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+          <div className="contact-form">
+            <h3>🍽️ Send Us a Message</h3>
+            <div className="form-row">
+              <div className="form-group">
+                <label htmlFor="name">Your Name</label>
+                <input id="name" type="text" placeholder="Full name" />
+              </div>
+              <div className="form-group">
+                <label htmlFor="phone">Phone Number</label>
+                <input id="phone" type="tel" placeholder="Mobile number" />
+              </div>
+            </div>
+            <div className="form-group">
+              <label htmlFor="email">Email Address</label>
+              <input id="email" type="email" placeholder="your@email.com" />
+            </div>
+            <div className="form-group">
+              <label htmlFor="event">Event Type</label>
+              <select id="event">
+                <option value="">Select event type</option>
+                <option>Wedding Catering</option>
+                <option>Birthday Party</option>
+                <option>Corporate Event</option>
+                <option>Outdoor Catering</option>
+                <option>Buffet / Plate Service</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div className="form-row">
+              <div className="form-group">
+                <label htmlFor="date">Event Date</label>
+                <input id="date" type="date" />
+              </div>
+              <div className="form-group">
+                <label htmlFor="guests">No. of Guests</label>
+                <input id="guests" type="number" placeholder="e.g. 200" />
+              </div>
+            </div>
+            <div className="form-group">
+              <label htmlFor="message">Special Requirements</label>
+              <textarea id="message" placeholder="Tell us about your event, dietary preferences, budget..." />
+            </div>
+            <a href={`mailto:krutisundarmohanty4@gmail.com?subject=Catering Enquiry`} className="btn-primary" style={{width:'100%', justifyContent:'center', marginTop:'0.5rem'}}>
+              📨 Send Enquiry
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* ── FOOTER ── */}
+      <footer>
+        <div className="footer-inner">
+          <div className="footer-brand">
+            <div className="logo">Twist on Pave</div>
+            <div className="tagline">Top Caterers</div>
+            <p>Bhubaneswar's premier catering service. Delivering exceptional flavors and unforgettable dining experiences for over 15 years.</p>
+            <div style={{marginTop:'1rem', fontSize:'0.78rem', color:'var(--gold)', border:'1px solid rgba(212,160,23,0.3)', display:'inline-block', padding:'0.4rem 0.8rem', borderRadius:'6px'}}>
+              🛡️ FSSAI NO - 12017033000013
+            </div>
+          </div>
+          <div className="footer-links">
+            <h4>Quick Links</h4>
+            <ul>
+              {[['#about','About Us'],['#services','Services'],['#specialties','Specialties'],['#menu','Menu'],['#gallery','Gallery'],['#contact','Contact']].map(([href, label]) => (
+                <li key={href}><a href={href}>{label}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div className="footer-links">
+            <h4>Services</h4>
+            <ul>
+              {['Wedding Catering','Birthday Parties','Corporate Events','Outdoor Catering','Buffet Service','Custom Menu'].map(s => (
+                <li key={s}><a href="#services">{s}</a></li>
+              ))}
+            </ul>
+          </div>
+          <div className="footer-contact">
+            <h4>Contact</h4>
+            <p>📍 Khandagiri, Bhubaneswar</p>
+            <p>📞 <a href="tel:8328808400">8328808400</a></p>
+            <p>✉️ <a href="mailto:krutisundarmohanty4@gmail.com">krutisundarmohanty4@gmail.com</a></p>
+          </div>
+        </div>
+        <div className="footer-bottom">
+          <p>© 2024 <span>Twist on Pave Top Caterers</span>. All rights reserved. | Khandagiri, Bhubaneswar</p>
+        </div>
+      </footer>
+
+      {/* WhatsApp floating button */}
+      <a href="https://wa.me/918328808400?text=Hello%2C%20I%20would%20like%20to%20enquire%20about%20catering%20services." className="float-btn" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        💬
+      </a>
+    </>
+  )
+}
